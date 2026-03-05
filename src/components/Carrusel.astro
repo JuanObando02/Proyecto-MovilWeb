@@ -1,0 +1,69 @@
+---
+// Carrusel Component
+---
+
+<div class="carrusel">
+    <div class="carrusel-img">
+        <img src="/img/carrusel1.jpg" alt="Imagen 1" class="active" />
+        <img src="/img/carrusel2.jpg" alt="Imagen 2" />
+        <img src="/img/carrusel3.jpg" alt="Imagen 3" />
+    </div>
+
+    <button class="carrusel-btn prev" aria-label="Boton imagen previa"
+        >&#10094;</button
+    >
+    <button class="carrusel-btn next" aria-label="Boton imagen Posterior"
+        >&#10095;</button
+    >
+
+    <div class="carrusel-indicators">
+        <span class="indicator active" data-index="0"></span>
+        <span class="indicator" data-index="1"></span>
+        <span class="indicator" data-index="2"></span>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".carrusel-img img");
+    const indicators = document.querySelectorAll(".indicator");
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.remove("active");
+            if (indicators[i]) indicators[i].classList.remove("active");
+
+            if (i === index) {
+                slide.classList.add("active");
+                if (indicators[i]) indicators[i].classList.add("active");
+            }
+        });
+        currentSlide = index;
+    }
+
+    document
+        .querySelector(".carrusel-btn.prev")
+        ?.addEventListener("click", () => {
+            let newIndex = currentSlide - 1;
+            if (newIndex < 0) newIndex = slides.length - 1;
+            showSlide(newIndex);
+        });
+
+    document
+        .querySelector(".carrusel-btn.next")
+        ?.addEventListener("click", () => {
+            let newIndex = currentSlide + 1;
+            if (newIndex >= slides.length) newIndex = 0;
+            showSlide(newIndex);
+        });
+
+    indicators.forEach((indicator) => {
+        indicator.addEventListener("click", () => {
+            const index = parseInt(
+                indicator.getAttribute("data-index") || "0",
+                10,
+            );
+            showSlide(index);
+        });
+    });
+</script>
