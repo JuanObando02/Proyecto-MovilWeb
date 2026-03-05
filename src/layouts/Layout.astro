@@ -1,0 +1,29 @@
+---
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{title || "Delivery Express Expertos en Ultima Milla"}</title>
+        <link rel="stylesheet" href="/css/Style.css" />
+        <link rel="icon" href="/img/favicon.ico" type="image/ico" />
+
+        <meta
+            name="description"
+            content="Especialistas en la última milla, aseguramos que tus productos lleguen al lugar correcto en el momento preciso. Con opciones personalizadas de almacenamiento, alistamiento y entrega, optimizamos cada etapa para superar las expectativas de tus clientes."
+        />
+
+        <meta
+            name="keywords"
+            content="transporte, logística, empresa de envios cali, distribución E-commerce, Ultima Milla, Entregas rapidas, Delivery Express, Almacenamiento de mercancias"
+        />
+
+        <meta name="author" content="Delivery Express" />
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>

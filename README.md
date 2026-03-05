@@ -1,35 +1,45 @@
 # Proyecto MovilWeb - DeliveryExpress 🛵📦
 
-Este repositorio contiene el código fuente de la página web de presentación para la empresa **DeliveryExpress**. Es un sitio web estático diseñado para ofrecer información sobre los servicios de la compañía.
+[**🔗 Ver Sitio Web en Vivo**](https://www.deliveryexpress.com.co/)
+
+Este repositorio contiene el código fuente de la página web de presentación para la empresa **DeliveryExpress**. Originalmente construida en HTML puro y ahora **migrada a Astro 5**, diseñada para ofrecer la máxima velocidad, rendimiento y mantenibilidad, manteniendo un enfoque en el diseño responsivo y la accesibilidad ("MovilWeb").
 
 ## 📖 Descripción
 
-El proyecto es una solución web que sirve como carta de presentación digital para DeliveryExpress. Está construido utilizando estándares web modernos, con una estructura organizada que separa el contenido, el diseño y la lógica.
-
-El nombre del proyecto sugiere un enfoque en el diseño responsivo o compatibilidad móvil ("MovilWeb"), asegurando que la información sea accesible desde diversos dispositivos.
+El proyecto es una solución web que sirve como carta de presentación digital para DeliveryExpress. Está construido utilizando estándares web modernos y el ecosistema de Astro, empleando una arquitectura basada en componentes que separa la interfaz en piezas modulares y reutilizables.
 
 ## 🛠️ Tecnologías Utilizadas
 
 El proyecto ha sido desarrollado utilizando las siguientes tecnologías:
 
-* **HTML5:** Para la estructura semántica del contenido.
-* **CSS3:** Para el diseño visual y estilos (ubicados en la carpeta `css`).
-* **JavaScript:** Para la interactividad y funciones dinámicas (ubicados en la carpeta `js`).
+*   **Astro 5:** Framework principal utilizado para generar un sitio súper rápido enviando la menor cantidad de JavaScript posible al cliente.
+*   **HTML5 & CSS3:** Para la estructura semántica y el diseño visual global.
+*   **JavaScript (Vanilla JS):** Para interactividades ligeras en el lado del cliente (como el Carrusel).
 
 ## 📂 Estructura del Proyecto
 
-La organización de los archivos es la siguiente:
+El proyecto sigue la estructura recomendada por Astro:
 
 ```text
 Proyecto-MovilWeb/
-├── css/          # Hojas de estilo y archivos de diseño
-├── img/          # Imágenes, logotipos y recursos gráficos
-├── js/           # Scripts y lógica del sitio
-└── index.html    # Página de inicio y punto de entrada
+├── public/                 # Archivos estáticos públicos (No procesados por Vite)
+│   ├── css/                # Hoja de estilos global (Style.css)
+│   └── img/                # Imágenes, logotipos y recursos gráficos
+├── src/
+│   ├── components/         # Componentes UI reutilizables de Astro (.astro)
+│   │   ├── Activos.astro
+│   │   ├── Beneficios.astro
+│   │   ├── Carrusel.astro
+│   │   ├── Cobertura.astro
+│   │   ├── Footer.astro
+│   │   ├── Header.astro
+│   │   ├── Nosotros.astro
+│   │   └── Servicios.astro
+│   ├── layouts/            # Plantillas maestras de diseño
+│   │   └── Layout.astro    # Base del HTML con etiquetas SEO y llamadas a CSS
+│   └── pages/              # Rutas de navegación (file-based routing)
+│       └── index.astro     # Punto de entrada / Página principal
+├── package.json            # Dependencias y scripts de NPM
+└── astro.config.mjs        # Archivo de configuración principal de Astro
 ```
 
-# Proyecto MovilWeb - DeliveryExpress 🛵📦
-
-[**🔗 Ver Sitio Web en Vivo**](https://www.deliveryexpress.com.co/)
-
-Este repositorio contiene el código fuente de la página web de presentación para la empresa **DeliveryExpress**. Es un sitio web estático diseñado para ofrecer información sobre los servicios de la compañía.
