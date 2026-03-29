@@ -1,7 +1,9 @@
 {
-  "name": "",
+  "name": "proyecto-movilweb",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.1.0",
+  "description": "Sitio web de presentación para DeliveryExpress construido con Astro 5, diseñado para máxima velocidad y SEO.",
+  "license": "GPL-3.0-or-later",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
